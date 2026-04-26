@@ -18,7 +18,7 @@
 Tidak lagi hanya bergantung pada indikator klasik. XAU MANIA membaca *Order Book Depth*, *Aggregated Trades*, dan *Delta Volume* langsung dari Binance secara *real-time* untuk mengetahui ke mana "Big Players" memindahkan uang mereka.
 
 ### 🤖 2. Fully Autonomous Execution (Binance Futures)
-*Plug and Play!* Dilengkapi dengan mesin eksekusi canggih berbasi `ccxt`. Bot akan secara otomatis mengeksekusi order BUY/SELL, memasang Stop Loss, dan Take Profit ke akun **Binance Futures** Anda (Mendukung Live maupun Demo/Testnet).
+*Plug and Play!* Dilengkapi dengan mesin eksekusi canggih berbasis `ccxt`. Bot akan secara otomatis mengeksekusi order BUY/SELL, memasang Stop Loss, dan Take Profit ke akun **Binance Futures** Anda (Mendukung Live maupun Demo/Testnet).
 
 ### 🛡️ 3. Dynamic Risk & "Smart Exit"
 - **Auto-Breakeven:** Saat profit sudah mencapai 50% perjalanan, bot otomatis menaikkan Stop Loss ke titik *Entry* (Anti-Rugi).
