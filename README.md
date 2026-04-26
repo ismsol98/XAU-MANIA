@@ -96,10 +96,17 @@ pm2 logs xau-mania
 ## 💬 Berinteraksi dengan AI
 
 Selain *Auto-Trade*, Anda bisa *chatting* langsung dengan AI di Telegram Anda:
-- `/status` — Cek status server, *Order Flow*, dan tren saat ini.
-- `/position` — Pantau Unrealized PnL dan Auto-Breakeven secara real-time.
-- `/news` — Menampilkan jadwal berita penting (*High Impact*) hari ini.
-- `/pnl` — Lihat ringkasan keuntungan dari hasil auto-trade.
+- `/status` — Cek status bot, server, dan tren saat ini.
+- `/position` — Pantau posisi trading yang sedang terbuka beserta Unrealized PnL.
+- `/orderflow` — Dashboard Order Flow realtime (Volume Delta & Liquidity).
+- `/pnl` — Laporan Profit & Loss dari hasil auto-trade.
+- `/winrate` — Statistik rasio kemenangan dan akurasi bot.
+- `/price` — Cek Harga XAU/USD secara Realtime.
+- `/news` — Menampilkan jadwal berita ekonomi USD (ForexFactory) hari ini.
+- `/backtest` — Mengeksekusi modul backtester berdasarkan data historis.
+- `/memory` — Melihat memori historis trade yang disimpan oleh AI.
+- `/lessons` — Membaca analisis dan kesimpulan pembelajaran AI dari trade sebelumnya.
+- `/evolve` — Cek status evolusi AI dan penyesuaian parameter otomatis (Self-Healing).
 - **Natural Chat:** Cukup ketik pesan biasa seperti: *"Gimana kondisi Gold malam ini menjelang NFP?"*, dan AI akan membedah pasar untuk Anda.
 
 ---
