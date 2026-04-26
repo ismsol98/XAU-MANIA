@@ -1,27 +1,47 @@
-# 🏆 XAU MANIA — Autonomous AI Gold Trading Agent
+<h1 align="center">🏆 XAU MANIA v5.4</h1>
+<h3 align="center">Institutional-Grade Autonomous AI Gold Trading Agent</h3>
 
-**XAU MANIA** adalah bot trading AI otonom khusus untuk XAU/USD (Emas) dengan arsitektur **Dual-Strategy** yang berjalan secara paralel. Agent ini dilengkapi dengan fitur pemantauan rilis berita ForexFactory (USD), manajemen posisi (TP/SL) otomatis, dan dapat berkomunikasi interaktif melalui Telegram menggunakan LLM.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-blue" alt="Python">
+  <img src="https://img.shields.io/badge/Binance-Futures_Ready-F3BA2F?logo=binance" alt="Binance">
+  <img src="https://img.shields.io/badge/AI_Engine-LLM_Integrated-purple" alt="AI">
+  <img src="https://img.shields.io/badge/Status-Fully_Autonomous-success" alt="Status">
+</p>
 
-## ✨ Fitur Utama
-
-- **Dual-Strategy Engine**:
-  - 📊 **Intraday (H1):** EMA21 Pullback + RSI + EMA200 Trend. Cocok untuk menangkap tren harian yang kuat.
-  - ⚡ **Scalping (M5):** Momentum + EMA Ribbon (5, 9, 21). Dirancang untuk eksekusi cepat saat terjadi ledakan momentum.
-- **📰 ForexFactory News Monitor**: Terintegrasi secara real-time. Memiliki fitur _Morning Briefing_ setiap jam 06:00 WIB, Auto-Pause menjelang rilis berita *High Impact*, dan Analisis AI Instan terhadap dampak rilis data actual ke XAU/USD.
-- **🧠 AI Brain (LLM)**: Dapat diajak berkomunikasi secara bebas di Telegram. AI mengetahui status _floating position_ secara real-time, statistik winrate, serta berita ekonomi terbaru.
-- **🛡️ Risk Management Ketat**: SL dinamis menggunakan ATR (Average True Range) dengan skema Risk:Reward yang paten (1:1.5 untuk Intraday, 1:2 untuk Scalping).
-- **📱 Telegram Rich Interface**: Menyediakan command seperti `/position`, `/news`, `/pnl`, dan `/status` dengan format tampilan yang elegan dan detail.
+**XAU MANIA** adalah bot trading AI otonom khusus untuk **XAU/USD (Emas)** dengan arsitektur tingkat *Hedge Fund*. Versi 5.4 kini telah menjadi sistem **Fully Autonomous** yang mampu membaca pergerakan bandar (*Order Flow*), mengeksekusi *trade* otomatis ke Binance Futures, mengelola risiko secara dinamis, dan mengirimkan grafik visual langsung ke genggaman Anda via Telegram.
 
 ---
 
-## 🚀 Cara Instalasi (Plug and Play)
+## ✨ Fitur Unggulan V5.4
 
-Bot ini dirancang untuk dijalankan di server **Ubuntu VPS (24/7)**, namun juga bisa berjalan di komputer lokal (Mac/Windows).
+### 🏦 1. Institutional Order Flow (Live WebSocket)
+Tidak lagi hanya bergantung pada indikator klasik. XAU MANIA membaca *Order Book Depth*, *Aggregated Trades*, dan *Delta Volume* langsung dari Binance secara *real-time* untuk mengetahui ke mana "Big Players" memindahkan uang mereka.
 
-### 1. Persiapan Awal
-Pastikan Anda sudah menginstal **Python 3.10+** dan **Git**.
+### 🤖 2. Fully Autonomous Execution (Binance Futures)
+*Plug and Play!* Dilengkapi dengan mesin eksekusi canggih berbasi `ccxt`. Bot akan secara otomatis mengeksekusi order BUY/SELL, memasang Stop Loss, dan Take Profit ke akun **Binance Futures** Anda (Mendukung Live maupun Demo/Testnet).
+
+### 🛡️ 3. Dynamic Risk & "Smart Exit"
+- **Auto-Breakeven:** Saat profit sudah mencapai 50% perjalanan, bot otomatis menaikkan Stop Loss ke titik *Entry* (Anti-Rugi).
+- **Smart Exit:** Jika indikator mendeteksi bandar raksasa tiba-tiba memutar arah berlawanan, bot akan memotong posisi dan mengamankan profit sekecil apa pun sebelum Stop Loss tersentuh!
+
+### 📸 4. Visual Chart Snapshots
+Setiap kali AI membuka posisi, Anda akan menerima gambar grafik (*candlestick*) dengan indikator EMA dan titik Entry/SL/TP langsung di Telegram Anda.
+
+### 🧬 5. Self-Healing Auto-Tuning
+Bot melakukan evaluasi terhadap hasil *trading* mingguannya sendiri. Jika rasio *winrate* menurun akibat kondisi pasar yang *choppy*, AI akan otomatis memperlebar atau mempersempit *multiplier* ATR dan *Take Profit* agar beradaptasi dengan volatilitas pasar emas saat ini.
+
+### 📰 6. ForexFactory News Monitor & AI Brain
+AI memiliki fitur *Morning Briefing*, *Auto-Pause* menjelang rilis berita *High Impact*, dan Analisis AI Instan terhadap dampak rilis data aktual ke pergerakan emas.
+
+---
+
+## 🚀 Instalasi Super Cepat (Plug & Play)
+
+XAU MANIA dirancang khusus untuk berjalan mulus 24/7 di **Ubuntu VPS**.
+
+### 1. Persiapan Terminal
+Jalankan baris berikut di VPS Anda untuk mengunduh bot:
 ```bash
-# Clone repository
 git clone https://github.com/ismsol98/XAU-MANIA.git
 cd XAU-MANIA
 
@@ -29,60 +49,58 @@ cd XAU-MANIA
 python3 -m venv venv
 source venv/bin/activate
 
-# Install semua kebutuhan module
+# Install semua kebutuhan module tingkat lanjut
 pip install -r requirements.txt
 ```
 
-### 2. Konfigurasi (.env)
-Ganti nama file konfigurasi *dummy* menjadi aktif:
+### 2. Kredensial & Konfigurasi (.env)
+Copy file contoh konfigurasi dan buka untuk diedit:
 ```bash
 cp .env.example .env
+nano .env
 ```
-Lalu, isi token dan API Key Anda di file `.env` menggunakan teks editor (misalnya `nano .env`):
+Isikan data Anda:
 ```ini
-# Telegram Bot
+# --- Telegram ---
 TELEGRAM_BOT_TOKEN="token_bot_telegram_dari_botfather"
-TELEGRAM_CHAT_ID="id_grup_atau_user_anda"
+TELEGRAM_CHAT_ID="id_telegram_anda"
 
-# AI Provider (OpenRouter / Groq)
-OPENROUTER_API_KEY="api_key_anda"
-GROQ_API_KEY="api_key_opsional_sebagai_cadangan"
+# --- Binance Futures Execution ---
+# Dapatkan kunci gratis di: https://testnet.binancefuture.com
+BINANCE_API_KEY="API_KEY_ANDA"
+BINANCE_SECRET_KEY="SECRET_KEY_ANDA"
+BINANCE_TESTNET=true
+CRYPTO_SYMBOL=XAUUSDT
+CRYPTO_LOT_SIZE=0.01
+
+# --- AI Brain ---
+OPENROUTER_API_KEY="api_key_ai_anda"
 ```
 
-### 3. Cara Menjalankan Bot
-Untuk menjalankan dan mengunci bot agar hidup 24/7 di VPS, sangat direkomendasikan menggunakan **PM2**:
+### 3. Nyalakan Mesin!
+Agar bot Anda hidup 24/7 tanpa harus menjaga laptop tetap menyala, gunakan PM2:
 ```bash
-# Install PM2 (jika belum ada)
+# Install PM2 jika belum ada
 sudo npm install -g pm2
 
-# Jalankan XAU MANIA
+# Mulai dan Kunci XAU MANIA
 pm2 start ecosystem.config.js
 pm2 save
 
-# Untuk melihat logs (memantau pergerakan bot secara real-time)
+# Tonton bot Anda bekerja!
 pm2 logs xau-mania
 ```
 
 ---
 
-## 💬 Daftar Command Telegram
+## 💬 Berinteraksi dengan AI
 
-Anda dapat mengirimkan perintah berikut kepada bot di Telegram:
-- `/status` — Cek status mesin strategi dan kondisi pasar saat ini.
-- `/position` — Menampilkan posisi terbuka beserta **Unrealized PnL** secara real-time.
-- `/news` — Menampilkan jadwal berita USD (High, Medium, Low impact) hari ini.
-- `/pnl` — Ringkasan performa finansial bot.
-- `/winrate` — Laporan rasio kemenangan dan akurasi bot.
-- `/price` — Cek harga aktual XAU/USD.
-- `/backtest` — Mengeksekusi modul *backtester* berdasarkan data historis.
-- `/help` — Menampilkan menu bantuan lengkap.
-
-**Tips:** Anda tidak harus menggunakan command. Cukup ketik "Halo AI, bagaimana prospek emas malam ini berdasarkan news?", dan AI akan otomatis membaca data pasar dan berita untuk memberikan analisa khusus kepada Anda.
+Selain *Auto-Trade*, Anda bisa *chatting* langsung dengan AI di Telegram Anda:
+- `/status` — Cek status server, *Order Flow*, dan tren saat ini.
+- `/position` — Pantau Unrealized PnL dan Auto-Breakeven secara real-time.
+- `/news` — Menampilkan jadwal berita penting (*High Impact*) hari ini.
+- `/pnl` — Lihat ringkasan keuntungan dari hasil auto-trade.
+- **Natural Chat:** Cukup ketik pesan biasa seperti: *"Gimana kondisi Gold malam ini menjelang NFP?"*, dan AI akan membedah pasar untuk Anda.
 
 ---
-
-## 🔒 Keamanan
-- Repository ini **TIDAK** menyertakan file database (`*.db`) historis trading Anda atau file `.env`. Kredensial dan data Anda tetap aman.
-- Gunakan akses SSH-Key saat mendeploy bot ke VPS agar server tetap terlindungi dari akses ilegal.
-
-*Dibuat untuk trader emas cerdas.* 🏆
+*Dibuat untuk para pemenang. Trade smarter, not harder.* 🏆
