@@ -109,5 +109,7 @@ Selain *Auto-Trade*, Anda bisa *chatting* langsung dengan AI di Telegram Anda:
 - `/evolve` — Cek status evolusi AI dan penyesuaian parameter otomatis (Self-Healing).
 - **Natural Chat:** Cukup ketik pesan biasa seperti: *"Gimana kondisi Gold malam ini menjelang NFP?"*, dan AI akan membedah pasar untuk Anda.
 
+## Jika ada error tvDatafeed, kamu bisa pakai ini :
+https://github.com/xeonvs/tvdatafeed
 ---
 *Trade smarter, not harder.* 🏆
